@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>活动日志</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <div id="loading" class="loading">加载中…</div>
+
+    <section id="setup-view" class="setup" hidden>
+      <form id="setup-form" class="form" novalidate>
+        <h2 class="form-title">连接聊天室</h2>
+        <label class="field">
+          <span class="field-label">服务器</span>
+          <input
+            id="setup-server"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="http://101.200.130.139:8089"
+          />
+        </label>
+        <label class="field">
+          <span class="field-label">房间名</span>
+          <input
+            id="setup-room"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="32"
+            placeholder="房间名（即口令）"
+          />
+        </label>
+        <label class="field">
+          <span class="field-label">昵称</span>
+          <input
+            id="setup-nick"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="32"
+            placeholder="访客"
+          />
+        </label>
+        <p id="setup-error" class="form-error" role="alert" hidden></p>
+        <button id="setup-submit" class="btn primary" type="submit">连接</button>
+      </form>
+    </section>
+
+    <section id="chat-view" class="chat" hidden>
+      <header class="header">
+        <div class="header-main">
+          <span id="room-name" class="room-name"></span>
+          <span id="online-count" class="online-count">在线 0 人</span>
+        </div>
+        <div class="header-side">
+          <span id="status-dot" class="dot" role="status" aria-label="连接中…" title="连接中…"></span>
+          <button id="settings-btn" class="btn ghost small" type="button" title="设置">设置</button>
+        </div>
+      </header>
+      <div id="connection-hint" class="conn-hint" role="status" hidden></div>
+      <div class="messages-wrap">
+        <div id="message-scroll" class="message-scroll">
+          <ol id="messages" class="messages"></ol>
+        </div>
+        <button id="new-messages" class="new-messages" type="button" hidden>新消息 ↓</button>
+      </div>
+      <div id="composer-error" class="composer-error" role="alert" hidden></div>
+      <form id="composer" class="composer">
+        <textarea
+          id="composer-input"
+          class="input textarea"
+          rows="1"
+          maxlength="2000"
+          placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"
+        ></textarea>
+        <button id="send-btn" class="btn primary" type="submit">发送</button>
+      </form>
+    </section>
+
+    <section id="settings-view" class="setup" hidden>
+      <form id="settings-form" class="form" novalidate>
+        <h2 class="form-title">聊天室设置</h2>
+        <label class="field">
+          <span class="field-label">服务器</span>
+          <input
+            id="cfg-server"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="http://101.200.130.139:8089"
+          />
+        </label>
+        <label class="field">
+          <span class="field-label">房间名</span>
+          <input
+            id="cfg-room"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="32"
+            placeholder="房间名（即口令）"
+          />
+        </label>
+        <label class="field">
+          <span class="field-label">昵称</span>
+          <input
+            id="cfg-nick"
+            class="input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="32"
+            placeholder="访客"
+          />
+        </label>
+        <p id="settings-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button id="settings-save" class="btn primary" type="submit">保存并重连</button>
+          <button id="settings-disconnect" class="btn" type="button">断开连接</button>
+          <button id="settings-cancel" class="btn ghost" type="button">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <script type="module" src="./panel.js"></script>
+  </body>
+</html>

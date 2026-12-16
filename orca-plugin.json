@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "ptnook-chat",
+  "name": "Ptnook 聊天室",
+  "version": "0.1.0",
+  "description": "在 Orca 侧边栏连接自建 Ptnook 聊天室的「活动日志」面板。",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "chat",
+        "title": "活动日志",
+        "icon": "file-text",
+        "entry": "src/panel.html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
