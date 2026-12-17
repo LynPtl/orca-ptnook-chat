@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "ptnook-chat",
   "name": "Ptnook 聊天室",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "在 Orca 侧边栏连接自建 Ptnook 聊天室的「活动日志」面板。",
   "engines": {
     "orca": ">=1.4.246"

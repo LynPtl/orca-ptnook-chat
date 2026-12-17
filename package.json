@@ -1,7 +1,7 @@
 {
   "name": "orca-ptnook-chat",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Orca sidebar plugin for the Ptnook chatroom",
   "devDependencies": {
     "typescript": "^5.9.0"
