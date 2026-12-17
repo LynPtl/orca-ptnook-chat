@@ -1,7 +1,7 @@
 import { renderMd } from './markdown.js'
 import { buildWebUrl } from './web-url.js'
 
-const DEFAULT_SERVER = 'http://101.200.130.139:8089'
+const DEFAULT_SERVER = 'https://101.200.130.139'
 const POLL_WAIT_MS = 15000
 const POLL_TIMEOUT_MS = 25000
 const BACKOFF_MS = [1000, 5000, 15000]

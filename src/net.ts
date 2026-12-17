@@ -1,6 +1,6 @@
 // Pure URL and config helpers for the Ptnook chat worker.
 
-export const DEFAULT_SERVER = 'http://101.200.130.139:8089'
+export const DEFAULT_SERVER = 'https://101.200.130.139'
 export const ROOM_MAX = 32
 export const NICK_MAX = 32
 
