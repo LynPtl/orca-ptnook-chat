@@ -1,4 +1,5 @@
 import { renderMd } from './markdown.js'
+import { buildWebUrl } from './web-url.js'
 
 const DEFAULT_SERVER = 'http://101.200.130.139:8089'
 const POLL_WAIT_MS = 15000
@@ -28,6 +29,7 @@ const els = {
   roomName: byId('room-name'),
   onlineCount: byId('online-count'),
   statusDot: byId('status-dot'),
+  openWebBtn: byId('open-web-btn'),
   settingsBtn: byId('settings-btn'),
   connectionHint: byId('connection-hint'),
   messageScroll: byId('message-scroll'),
@@ -143,6 +145,11 @@ function renderHeaderAndComposer() {
   els.statusDot.className = `dot ${conn.dot}`
   els.statusDot.title = conn.label
   els.statusDot.setAttribute('aria-label', conn.label)
+  const webUrl = currentWebUrl()
+  els.openWebBtn.disabled = !webUrl
+  els.openWebBtn.title = webUrl
+    ? `在浏览器打开 Ptnook 网页房间：${webUrl}`
+    : '当前没有可打开的网页房间：请先连接聊天室'
   els.sendBtn.disabled = !conn.connected
   if (conn.connected) {
     els.connectionHint.hidden = true
@@ -359,15 +366,49 @@ async function submitConfigure(source) {
   }
 }
 
+function currentWebUrl() {
+  if (!state || !state.configured) return null
+  return buildWebUrl(state.server, state.room, state.nick)
+}
+
+// Orca opens the default browser through shell.openExternal; it needs the click that called it
+// (no await before the call) and asks once per new host whether to allow it.
 async function openExternal(url) {
   try {
     if (orca.shell && typeof orca.shell.openExternal === 'function') {
-      await orca.shell.openExternal(url)
-    } else if (orca.host && typeof orca.host.call === 'function') {
-      await orca.host.call('shell.openExternal', { url })
+      return await orca.shell.openExternal(url)
     }
-  } catch {
-    // No host bridge/permission: keep the visible text as a plain link.
+    if (orca.host && typeof orca.host.call === 'function') {
+      return await orca.host.call('shell.openExternal', { url })
+    }
+  } catch (error) {
+    return { opened: false, error }
+  }
+  return null
+}
+
+async function openWebRoom() {
+  const url = currentWebUrl()
+  if (!url) {
+    setComposerError('当前没有可打开的网页房间：请先连接聊天室')
+    return
+  }
+  setComposerError('')
+  els.openWebBtn.disabled = true
+  try {
+    const result = await openExternal(url)
+    if (result === null) {
+      setComposerError('无法打开浏览器：当前环境不支持打开外部链接')
+    } else if (result && result.opened === false) {
+      if (result.reason === 'cancelled') return
+      setComposerError(
+        result.error
+          ? `无法打开浏览器：${errorMessage(result.error)}`
+          : '无法打开浏览器：请保持 Orca 窗口可见并允许打开该网址后重试'
+      )
+    }
+  } finally {
+    if (state) renderHeaderAndComposer()
   }
 }
 
@@ -410,6 +451,10 @@ els.settingsCancel.addEventListener('click', () => {
   settingsOpen = false
   setFormError('settings', '')
   updateViews()
+})
+
+els.openWebBtn.addEventListener('click', () => {
+  void openWebRoom()
 })
 
 els.settingsBtn.addEventListener('click', () => {
